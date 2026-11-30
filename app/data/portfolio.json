@@ -457,7 +457,7 @@
     }
   ],
   "contributionCalendar": {
-    "totalContributions": 479,
+    "totalContributions": 469,
     "weeks": [
       [
         {
@@ -2022,6 +2022,10 @@
       [
         {
           "date": "2026-11-29",
+          "count": 0
+        },
+        {
+          "date": "2026-11-30",
           "count": 0
         }
       ]
