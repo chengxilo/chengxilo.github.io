@@ -43,5 +43,3 @@ next-env.d.ts
 # jetbrains ide
 .idea/
 
-# vercel redirect-only build output
-/vercel-redirect-only/
