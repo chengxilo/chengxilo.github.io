@@ -50,6 +50,7 @@ export const TECH = {
     Test: 'Test',
     GithubWorkflow: 'Github Workflow',
     ROS: 'ROS',
+    FastLIO: 'Fast-LIO',
     TDD: 'Test-Driven Development(TDD)',
 } as const;
 
@@ -74,10 +75,20 @@ export const SKILL_GROUPS: { title: string; items: Tech[] }[] = [
     },
     {
         title: 'Tooling',
-        items: [TECH.Docker, TECH.Git, TECH.Linux, TECH.GithubWorkflow, TECH.ROS, TECH.LaTeX, TECH.Apifox, TECH.Photoshop],
+        items: [TECH.Docker, TECH.Git, TECH.Linux, TECH.GithubWorkflow, TECH.LaTeX, TECH.Apifox, TECH.Photoshop],
+    },
+    {
+        title: 'Robotics',
+        items: [TECH.ROS, TECH.FastLIO],
     },
     {
         title: 'Practices',
         items: [TECH.TDD, TECH.BDD, TECH.Test],
     },
 ];
+
+// Set by the GitHub Pages workflow when the site is served from a sub-path
+// (e.g. https://chengxilo.github.io/personal-website). Empty for a user site or local dev.
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+export const asset = (path: string): string => `${BASE_PATH}/${path.replace(/^\//, '')}`;

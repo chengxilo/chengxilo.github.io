@@ -1,6 +1,7 @@
 'use client'
 
 import {Box, Stack, Tooltip, Typography} from "@mui/material";
+import {FONT, PIXEL} from "@/theme";
 
 export type CalendarDay = { date: string; count: number };
 export type ContributionCalendar = {
@@ -9,11 +10,11 @@ export type ContributionCalendar = {
 };
 
 function shade(count: number): string {
-    if (count === 0) return 'rgba(255,255,255,0.04)';
-    if (count < 3)   return 'rgba(127,231,196,0.25)';
-    if (count < 6)   return 'rgba(127,231,196,0.45)';
-    if (count < 10)  return 'rgba(127,231,196,0.7)';
-    return '#7FE7C4';
+    if (count === 0) return 'rgba(49,246,18,0.06)';
+    if (count < 3)   return 'rgba(49,246,18,0.25)';
+    if (count < 6)   return 'rgba(49,246,18,0.45)';
+    if (count < 10)  return 'rgba(49,246,18,0.7)';
+    return '#31f612';
 }
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -57,14 +58,14 @@ export default function ContributionCalendar({calendar}: { calendar: Contributio
                 gap={1}
             >
                 <Typography sx={{
-                    fontFamily: `'JetBrains Mono', monospace`,
-                    fontSize: 12.5,
+                    fontFamily: FONT.term,
+                    fontSize: 17,
                     color: 'text.secondary',
                 }}>
                     {formatNumber(calendar.totalContributions)} contributions in the last year
                 </Typography>
                 <Stack direction="row" alignItems="center" spacing={0.5}>
-                    <Typography sx={{fontFamily: `'JetBrains Mono', monospace`, fontSize: 11, color: 'text.disabled'}}>
+                    <Typography sx={{fontFamily: FONT.term, fontSize: 16, color: 'text.disabled'}}>
                         less
                     </Typography>
                     {[0, 2, 5, 9, 12].map((c) => (
@@ -73,7 +74,7 @@ export default function ContributionCalendar({calendar}: { calendar: Contributio
                             bgcolor: shade(c),
                         }}/>
                     ))}
-                    <Typography sx={{fontFamily: `'JetBrains Mono', monospace`, fontSize: 11, color: 'text.disabled'}}>
+                    <Typography sx={{fontFamily: FONT.term, fontSize: 16, color: 'text.disabled'}}>
                         more
                     </Typography>
                 </Stack>
@@ -92,8 +93,8 @@ export default function ContributionCalendar({calendar}: { calendar: Contributio
                         sx={{
                             gridRow: 1,
                             gridColumn: `${m.weekIndex + 1} / span 4`,
-                            fontFamily: `'JetBrains Mono', monospace`,
-                            fontSize: {xs: 9.5, sm: 10.5},
+                            fontFamily: FONT.term,
+                            fontSize: {xs: 14, sm: 16},
                             color: 'text.disabled',
                             letterSpacing: '0.04em',
                             mb: 0.25,
@@ -124,10 +125,10 @@ export default function ContributionCalendar({calendar}: { calendar: Contributio
                                     aspectRatio: '1',
                                     borderRadius: 0.5,
                                     bgcolor: shade(day.count),
-                                    outline: '1px solid rgba(255,255,255,0.04)',
+                                    outline: '1px solid rgba(0,0,0,0.6)',
                                     outlineOffset: '-1px',
-                                    transition: 'transform 120ms ease',
-                                    '&:hover': {transform: 'scale(1.25)'},
+                                    
+                                    '&:hover': {outline: '1px solid #d6ffc4'},
                                 }}/>
                             </Tooltip>
                         );

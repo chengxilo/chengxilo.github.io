@@ -1,45 +1,11 @@
-'use client'
-
 import {Box, Stack, Typography} from "@mui/material";
-import React, {useEffect, useState} from "react";
-import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
-
-const sections = [
-    {id: 'about', label: 'About'},
-    {id: 'experience', label: 'Experience'},
-    {id: 'work', label: 'Work'},
-    {id: 'skills', label: 'Skills'},
-    {id: 'activity', label: 'Activity'},
-];
+import React from "react";
+import {asset} from "@/app/const";
+import LiveClock from "@/app/component/liveClock";
+import TypedPrompt from "@/app/component/typedPrompt";
+import {FONT, PIXEL} from "@/theme";
 
 export default function NavBar() {
-    const [scrolled, setScrolled] = useState(false);
-    const [active, setActive] = useState<string>('about');
-
-    useEffect(() => {
-        const onScroll = () => {
-            setScrolled(window.scrollY > 24);
-            const y = window.scrollY + 120;
-            let current = sections[0].id;
-            for (const s of sections) {
-                const el = document.getElementById(s.id);
-                if (el && el.offsetTop <= y) current = s.id;
-            }
-            setActive(current);
-        };
-        onScroll();
-        window.addEventListener('scroll', onScroll, {passive: true});
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
-
-    const handleClick = (e: React.MouseEvent, id: string) => {
-        e.preventDefault();
-        const el = document.getElementById(id);
-        if (el) {
-            window.scrollTo({top: el.offsetTop - 64, behavior: 'smooth'});
-        }
-    };
-
     return (
         <Box
             component="nav"
@@ -49,87 +15,56 @@ export default function NavBar() {
                 left: 0,
                 right: 0,
                 zIndex: 100,
-                backdropFilter: scrolled ? 'blur(12px) saturate(180%)' : 'none',
-                backgroundColor: scrolled ? 'rgba(10,10,10,0.72)' : 'transparent',
-                borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
-                transition: 'all 220ms ease',
+                bgcolor: PIXEL.bg,
+                borderBottom: `1px solid ${PIXEL.border}`,
             }}
         >
             <Stack
                 direction="row"
                 alignItems="center"
                 justifyContent="space-between"
-                sx={{
-                    maxWidth: 960,
-                    mx: 'auto',
-                    px: {xs: 3, sm: 4},
-                    height: 64,
-                }}
+                sx={{maxWidth: 1340, mx: "auto", px: {xs: 2, sm: 3}, height: 48}}
             >
                 <Typography
                     component="a"
-                    href="#top"
-                    onClick={(e) => handleClick(e, 'top')}
+                    href="#"
                     sx={{
-                        fontFamily: `'JetBrains Mono', monospace`,
-                        fontSize: 14,
-                        fontWeight: 500,
-                        color: 'primary.main',
+                        fontFamily: FONT.term,
+                        fontSize: 23,
+                        lineHeight: 1,
                         textDecoration: 'none',
-                        letterSpacing: '0.04em',
+                        color: 'text.secondary',
+                        // Long lines are clipped rather than pushing the right-hand items off screen.
+                        flex: 1,
+                        minWidth: 0,
+                        overflow: 'hidden',
+                        whiteSpace: 'nowrap',
+                        mr: 2,
                     }}
                 >
-                    chengxilo<Box component="span" sx={{color: 'text.primary'}}>.dev</Box>
+                    <Box component="span" sx={{color: 'primary.main'}}>chengxi@luo</Box>:~$<TypedPrompt/>
                 </Typography>
 
-                <Stack direction="row" spacing={{xs: 2, sm: 3}}>
+                <Stack direction="row" alignItems="center" spacing={2.5}>
+                    <LiveClock/>
                     <Box
                         component="a"
-                        href="/resume.pdf"
+                        href={asset('resume.pdf')}
                         download="Chengxi Luo Resume.pdf"
                         sx={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 1,
-                            fontFamily: `'JetBrains Mono', monospace`,
-                            fontSize: 13,
-                            fontWeight: 500,
-                            color: '#0A0A0A',
-                            bgcolor: 'primary.main',
+                            fontFamily: FONT.term,
+                            fontSize: 21,
+                            lineHeight: 1,
                             textDecoration: 'none',
-                            px: 1,
+                            color: 'primary.main',
+                            border: `1px solid ${PIXEL.green}`,
+                            px: 1.25,
                             py: 0.5,
-                            borderRadius: 0.75,
-                            transition: 'all 160ms ease',
-                            '&:hover': {
-                                bgcolor: '#A3F0D3',
-                                transform: 'translateY(-1px)',
-                            },
+                            '&:hover': {color: PIXEL.bg, bgcolor: 'primary.main'},
                         }}
                     >
-                        <FileDownloadOutlinedIcon sx={{fontSize: 16}}/>
-                        Resume
+                        resume.pdf ↓
                     </Box>
-                    {sections.map((s) => (
-                        <Typography
-                            key={s.id}
-                            component="a"
-                            href={`#${s.id}`}
-                            onClick={(e) => handleClick(e, s.id)}
-                            sx={{
-                                fontFamily: `'JetBrains Mono', monospace`,
-                                fontSize: 13,
-                                color: active === s.id ? 'primary.main' : 'text.secondary',
-                                textDecoration: 'none',
-                                alignContent: 'center',
-                                transition: 'color 160ms ease',
-                                '&:hover': {color: 'primary.main'},
-                                display: {xs: ['experience', 'skills', 'activity'].includes(s.id) ? 'none' : 'inline', sm: 'inline'},
-                            }}
-                        >
-                            {s.label}
-                        </Typography>
-                    ))}
                 </Stack>
             </Stack>
         </Box>

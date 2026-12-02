@@ -11,11 +11,12 @@ export default function RootLayout({children}: Readonly<{
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin=""/>
             <link
                 rel="stylesheet"
-                href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&family=VT323&display=swap"
             />
             <title>Chengxi Luo</title>
             <meta name="description"
-                  content="Chengxi Luo (罗成熙) — Computer Science student and software engineer based in New York City."/>
+                  content="Chengxi Luo (罗成熙) — Computer Science student and software engineer."/>
+            <meta name="theme-color" content="#000000"/>
         </head>
         <body>
         <ThemeRegistry>

@@ -5,83 +5,55 @@ import InstagramLogo from '@/public/icon/instgram.svg'
 import LinkedinLogo from '@/public/icon/linkedin.svg'
 import {Stack, IconButton, Tooltip} from "@mui/material"
 import EmailIcon from '@mui/icons-material/Email';
+import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import React from "react";
-
-function CustomTooltip({children, title}: { children: React.ReactElement, title: string }) {
-    return <Tooltip title={title} placement="top" disableInteractive arrow>
-        {children}
-    </Tooltip>
-}
+import {asset} from "@/app/const";
+import {PIXEL} from "@/theme";
 
 const iconButtonSx = {
-    color: 'rgba(255,255,255,0.6)',
-    border: '1px solid rgba(255,255,255,0.08)',
-    borderRadius: 2,
-    width: 40,
-    height: 40,
-    transition: 'all 180ms ease',
+    color: PIXEL.glow,
+    width: 36,
+    height: 36,
+    borderRadius: 0,
     '&:hover': {
-        color: 'primary.main',
-        borderColor: 'primary.main',
-        bgcolor: 'rgba(127,231,196,0.06)',
+        color: PIXEL.green,
+        bgcolor: PIXEL.hover,
+        filter: 'drop-shadow(0 0 4px rgba(49,246,18,0.8))',
     },
-    '& svg': {
-        fill: 'currentColor',
-    },
+    '& svg': {fill: 'currentColor'},
 };
 
-export function SocialMedias({direction = 'row'}: { direction?: 'row' | 'column' }) {
+const external = {target: '_blank', rel: 'noopener noreferrer'};
+
+export function SocialMedias({direction = 'column'}: { direction?: 'row' | 'column' }) {
+    const placement = direction === 'column' ? 'left' : 'top';
     return (
-        <Stack direction={direction} spacing={1.5}>
-            <CustomTooltip title="GitHub">
-                <IconButton
-                    component="a"
-                    href="https://github.com/chengxilo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    sx={iconButtonSx}
-                >
-                    <GithubLogo width={18} height={18}/>
+        <Stack direction={direction} spacing={1} alignItems="center">
+            <Tooltip title="GitHub" placement={placement} disableInteractive arrow>
+                <IconButton component="a" href="https://github.com/chengxilo" {...external} aria-label="GitHub" sx={iconButtonSx}>
+                    <GithubLogo width={22} height={22}/>
                 </IconButton>
-            </CustomTooltip>
-
-            <CustomTooltip title="LinkedIn">
-                <IconButton
-                    component="a"
-                    href="https://www.linkedin.com/in/chengxi-luo-41b750322/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    sx={iconButtonSx}
-                >
-                    <LinkedinLogo width={18} height={18}/>
+            </Tooltip>
+            <Tooltip title="LinkedIn" placement={placement} disableInteractive arrow>
+                <IconButton component="a" href="https://www.linkedin.com/in/chengxi-luo-41b750322/" {...external} aria-label="LinkedIn" sx={iconButtonSx}>
+                    <LinkedinLogo width={22} height={22}/>
                 </IconButton>
-            </CustomTooltip>
-
-            <CustomTooltip title="Instagram">
-                <IconButton
-                    component="a"
-                    href="https://www.instagram.com/chengxi_luo/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    sx={iconButtonSx}
-                >
-                    <InstagramLogo width={18} height={18}/>
+            </Tooltip>
+            <Tooltip title="Instagram" placement={placement} disableInteractive arrow>
+                <IconButton component="a" href="https://www.instagram.com/chengxi_luo/" {...external} aria-label="Instagram" sx={iconButtonSx}>
+                    <InstagramLogo width={22} height={22}/>
                 </IconButton>
-            </CustomTooltip>
-
-            <CustomTooltip title="Email">
-                <IconButton
-                    component="a"
-                    href="mailto:chengxi.luo2004@gmail.com"
-                    aria-label="Email"
-                    sx={iconButtonSx}
-                >
-                    <EmailIcon sx={{fontSize: 18}}/>
+            </Tooltip>
+            <Tooltip title="Email" placement={placement} disableInteractive arrow>
+                <IconButton component="a" href="mailto:chengxi.luo2004@gmail.com" aria-label="Email" sx={iconButtonSx}>
+                    <EmailIcon sx={{fontSize: 24}}/>
                 </IconButton>
-            </CustomTooltip>
+            </Tooltip>
+            <Tooltip title="Resume" placement={placement} disableInteractive arrow>
+                <IconButton component="a" href={asset('resume.pdf')} download="Chengxi Luo Resume.pdf" aria-label="Resume" sx={iconButtonSx}>
+                    <FileDownloadIcon sx={{fontSize: 24}}/>
+                </IconButton>
+            </Tooltip>
         </Stack>
     );
 }

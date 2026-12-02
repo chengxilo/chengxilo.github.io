@@ -1,25 +1,24 @@
 import {Box} from "@mui/material";
 import React from "react";
+import {FONT, PIXEL} from "@/theme";
 
-export default function SkillChip({label}: { label: string }) {
+export default function SkillChip({label, small}: { label: string; small?: boolean }) {
     return (
         <Box
             component="span"
             sx={{
                 display: 'inline-block',
-                fontFamily: `'JetBrains Mono', monospace`,
-                fontSize: 12.5,
-                color: 'text.primary',
-                px: 1.5,
-                py: 0.5,
-                borderRadius: 999,
-                border: '1px solid rgba(255,255,255,0.1)',
-                bgcolor: 'rgba(255,255,255,0.02)',
-                transition: 'all 160ms ease',
+                fontFamily: FONT.term,
+                fontSize: small ? 16 : 18,
+                lineHeight: 1.2,
+                color: small ? 'text.secondary' : 'text.primary',
+                px: small ? 0.6 : 0.9,
+                py: small ? 0 : 0.2,
+                border: `1px solid ${PIXEL.border}`,
                 '&:hover': {
                     borderColor: 'primary.main',
                     color: 'primary.main',
-                    bgcolor: 'rgba(127,231,196,0.06)',
+                    bgcolor: PIXEL.hover,
                 },
             }}
         >

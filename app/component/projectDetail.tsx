@@ -9,6 +9,7 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import {Tech} from "@/app/const";
+import {FONT, PIXEL} from "@/theme";
 
 export type PrState = 'open' | 'closed' | 'merged';
 
@@ -55,7 +56,7 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                 py: 1,
                 pl: 2.5,
                 pr: 1,
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
+                borderBottom: `1px solid ${PIXEL.border}`,
                 transition: 'background-color 180ms ease',
                 '&::before': {
                     content: '""',
@@ -63,14 +64,14 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                     left: 0,
                     top: 0,
                     bottom: 0,
-                    width: '2px',
+                    width: '3px',
                     bgcolor: 'primary.main',
                     transform: 'scaleY(0)',
                     transformOrigin: 'center',
-                    transition: 'transform 200ms ease',
+                    transition: 'transform 160ms steps(4)',
                 },
                 '&:hover': {
-                    bgcolor: url ? 'rgba(127,231,196,0.03)' : 'transparent',
+                    bgcolor: url ? 'rgba(49,246,18,0.03)' : 'transparent',
                     '&::before': {transform: url ? 'scaleY(1)' : 'scaleY(0)'},
                     '& .project-arrow': {
                         opacity: 1,
@@ -106,8 +107,8 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                         <Typography
                             className="project-name"
                             sx={{
-                                fontFamily: `'JetBrains Mono', monospace`,
-                                fontSize: 14.5,
+                                fontFamily: FONT.term,
+                                fontSize: 20,
                                 fontWeight: 500,
                                 color: 'text.primary',
                                 transition: 'color 160ms ease',
@@ -119,8 +120,8 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                         </Typography>
                         {date && (
                             <Typography sx={{
-                                fontFamily: `'JetBrains Mono', monospace`,
-                                fontSize: 11.5,
+                                fontFamily: FONT.term,
+                                fontSize: 16,
                                 color: 'text.disabled',
                                 letterSpacing: '0.03em',
                                 flexShrink: 0,
@@ -130,7 +131,7 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                             </Typography>
                         )}
                     </Stack>
-                    <Typography sx={{fontSize: 14, color: 'text.secondary'}}>
+                    <Typography sx={{fontSize: 15, color: 'text.secondary'}}>
                         {description}
                     </Typography>
                     {tech && tech.length > 0 && (
@@ -140,13 +141,13 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                     key={t}
                                     component="span"
                                     sx={{
-                                        fontFamily: `'JetBrains Mono', monospace`,
-                                        fontSize: 11,
+                                        fontFamily: FONT.term,
+                                        fontSize: 16,
                                         color: 'text.secondary',
                                         px: 0.9,
                                         py: 0.15,
-                                        borderRadius: 999,
-                                        border: '1px solid rgba(255,255,255,0.08)',
+                                        borderRadius: 0,
+                                        border: `1px solid ${PIXEL.border}`,
                                         bgcolor: 'rgba(255,255,255,0.015)',
                                         letterSpacing: '0.02em',
                                     }}
@@ -173,7 +174,7 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                         gap: 0.75,
                                         textDecoration: 'none',
                                         color: 'text.secondary',
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         lineHeight: 1.45,
                                         py: 0.15,
                                         position: 'relative',
@@ -183,14 +184,14 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                     }}
                                 >
                                     <StateIcon sx={{
-                                        fontSize: 14,
+                                        fontSize: 15,
                                         mt: '3px',
                                         color: stateColor,
                                         flexShrink: 0,
                                     }}/>
                                     <Box component="span" sx={{
-                                        fontFamily: `'JetBrains Mono', monospace`,
-                                        fontSize: 12,
+                                        fontFamily: FONT.term,
+                                        fontSize: 17,
                                         color: 'text.disabled',
                                         flexShrink: 0,
                                     }}>
@@ -208,8 +209,8 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                     type="button"
                                     onClick={() => { setExpanded(true); setPage(0); }}
                                     sx={{
-                                        fontFamily: `'JetBrains Mono', monospace`,
-                                        fontSize: 12,
+                                        fontFamily: FONT.term,
+                                        fontSize: 17,
                                         color: 'text.disabled',
                                         background: 'none',
                                         border: 'none',
@@ -245,8 +246,8 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                         type="button"
                                         onClick={() => { setExpanded(false); setPage(0); }}
                                         sx={{
-                                            fontFamily: `'JetBrains Mono', monospace`,
-                                            fontSize: 12,
+                                            fontFamily: FONT.term,
+                                            fontSize: 17,
                                             color: 'text.disabled',
                                             background: 'none',
                                             border: 'none',
@@ -273,7 +274,7 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                                     height: 22,
                                                     p: 0,
                                                     background: 'none',
-                                                    border: '1px solid rgba(255,255,255,0.08)',
+                                                    border: `1px solid ${PIXEL.border}`,
                                                     borderRadius: 1,
                                                     color: page === 0 ? 'text.disabled' : 'text.secondary',
                                                     cursor: page === 0 ? 'default' : 'pointer',
@@ -281,11 +282,11 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                                     '&:hover': page === 0 ? {} : {color: 'primary.main', borderColor: 'primary.main'},
                                                 }}
                                             >
-                                                <ChevronLeftIcon sx={{fontSize: 16}}/>
+                                                <ChevronLeftIcon sx={{fontSize: 17}}/>
                                             </Box>
                                             <Typography sx={{
-                                                fontFamily: `'JetBrains Mono', monospace`,
-                                                fontSize: 11.5,
+                                                fontFamily: FONT.term,
+                                                fontSize: 16,
                                                 color: 'text.disabled',
                                                 minWidth: 50,
                                                 textAlign: 'center',
@@ -305,7 +306,7 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                                     height: 22,
                                                     p: 0,
                                                     background: 'none',
-                                                    border: '1px solid rgba(255,255,255,0.08)',
+                                                    border: `1px solid ${PIXEL.border}`,
                                                     borderRadius: 1,
                                                     color: page >= totalPages - 1 ? 'text.disabled' : 'text.secondary',
                                                     cursor: page >= totalPages - 1 ? 'default' : 'pointer',
@@ -313,7 +314,7 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                                                     '&:hover': page >= totalPages - 1 ? {} : {color: 'primary.main', borderColor: 'primary.main'},
                                                 }}
                                             >
-                                                <ChevronRightIcon sx={{fontSize: 16}}/>
+                                                <ChevronRightIcon sx={{fontSize: 17}}/>
                                             </Box>
                                         </Stack>
                                     )}
@@ -326,7 +327,7 @@ export default function ProjectDetail({owner, repo, description, url, tech, prs,
                     <ArrowOutwardIcon
                         className="project-arrow"
                         sx={{
-                            fontSize: 18,
+                            fontSize: 19,
                             color: 'primary.main',
                             opacity: 0.35,
                             transition: 'all 200ms ease',

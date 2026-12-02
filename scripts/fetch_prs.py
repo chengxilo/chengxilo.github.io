@@ -36,10 +36,8 @@ CONTRIBUTED_REPOS = [
 
 OWN_REPOS = [
     "chengxilo/serify",
-    "chengxilo/countdown",
     "chengxilo/better-cuny",
     "chengxilo/robinhood-note",
-    "chengxilo/steam-scrapy",
 ]
 
 # Repos to skip in the "latest activity" feed (profile readme + this site).

@@ -9,6 +9,7 @@ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import {FONT, PIXEL} from "@/theme";
 
 export type ActivityType =
     | 'pr_opened' | 'pr_merged'
@@ -31,12 +32,12 @@ const STYLE: Record<ActivityType, { color: string; Icon: typeof CallMergeIcon; v
     pr_merged:          { color: '#a371f7', Icon: CallMergeIcon,            verb: 'merged PR' },
     issue_opened:       { color: '#3fb950', Icon: ErrorOutlineIcon,         verb: 'opened issue' },
     issue_closed:       { color: '#a371f7', Icon: CheckCircleOutlineIcon,   verb: 'closed issue' },
-    pr_comment:         { color: '#7FE7C4', Icon: ChatBubbleOutlineIcon,    verb: 'commented on PR' },
-    issue_comment:      { color: '#7FE7C4', Icon: ChatBubbleOutlineIcon,    verb: 'commented on issue' },
-    review:             { color: '#7FE7C4', Icon: RateReviewOutlinedIcon,   verb: 'reviewed PR' },
-    review_comment:     { color: '#7FE7C4', Icon: RateReviewOutlinedIcon,   verb: 'reviewed PR' },
-    discussion:         { color: '#7FE7C4', Icon: ForumOutlinedIcon,        verb: 'started discussion' },
-    discussion_comment: { color: '#7FE7C4', Icon: ForumOutlinedIcon,        verb: 'replied to discussion' },
+    pr_comment:         { color: '#31f612', Icon: ChatBubbleOutlineIcon,    verb: 'commented on PR' },
+    issue_comment:      { color: '#31f612', Icon: ChatBubbleOutlineIcon,    verb: 'commented on issue' },
+    review:             { color: '#31f612', Icon: RateReviewOutlinedIcon,   verb: 'reviewed PR' },
+    review_comment:     { color: '#31f612', Icon: RateReviewOutlinedIcon,   verb: 'reviewed PR' },
+    discussion:         { color: '#31f612', Icon: ForumOutlinedIcon,        verb: 'started discussion' },
+    discussion_comment: { color: '#31f612', Icon: ForumOutlinedIcon,        verb: 'replied to discussion' },
 };
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -66,7 +67,7 @@ function TimeStamp({iso}: { iso: string }) {
 export default function LatestActivity({items}: { items: ActivityItem[] }) {
     if (!items || items.length === 0) return null;
     return (
-        <Stack spacing={0} sx={{borderTop: '1px solid rgba(255,255,255,0.08)'}}>
+        <Stack spacing={0} sx={{borderTop: `1px solid ${PIXEL.border}`}}>
             {items.map((it, idx) => {
                 const {color, Icon, verb} = STYLE[it.type];
                 // An empty href would link back to this page, so fall back to the repo / PR on GitHub.
@@ -87,40 +88,40 @@ export default function LatestActivity({items}: { items: ActivityItem[] }) {
                             py: 1,
                             pl: 2.5,
                             pr: 1,
-                            borderBottom: '1px solid rgba(255,255,255,0.08)',
+                            borderBottom: `1px solid ${PIXEL.border}`,
                             transition: 'background-color 180ms ease, color 140ms ease',
                             position: 'relative',
                             '&::before': {
                                 content: '""',
                                 position: 'absolute',
                                 left: 0, top: 0, bottom: 0,
-                                width: '2px',
+                                width: '3px',
                                 bgcolor: 'primary.main',
                                 transform: 'scaleY(0)',
-                                transition: 'transform 200ms ease',
+                                transition: 'transform 160ms steps(4)',
                             },
                             '&:hover': {
-                                bgcolor: 'rgba(127,231,196,0.03)',
+                                bgcolor: 'rgba(49,246,18,0.03)',
                                 color: 'text.primary',
                                 '&::before': {transform: 'scaleY(1)'},
                                 '& .activity-title': {color: 'primary.main'},
                             },
                         }}
                     >
-                        <Icon sx={{fontSize: 14, mt: '4px', color, flexShrink: 0}}/>
+                        <Icon sx={{fontSize: 15, mt: '4px', color, flexShrink: 0}}/>
                         <Stack spacing={0.25} flex={1} minWidth={0}>
                             <Stack direction="row" alignItems="baseline" spacing={1} sx={{minWidth: 0}}>
                                 <Typography sx={{
-                                    fontFamily: `'JetBrains Mono', monospace`,
-                                    fontSize: 12,
+                                    fontFamily: FONT.term,
+                                    fontSize: 17,
                                     color: 'text.disabled',
                                     flexShrink: 0,
                                 }}>
                                     {verb}
                                 </Typography>
                                 <Typography sx={{
-                                    fontFamily: `'JetBrains Mono', monospace`,
-                                    fontSize: 12.5,
+                                    fontFamily: FONT.term,
+                                    fontSize: 17,
                                     color: 'text.secondary',
                                     overflow: 'hidden',
                                     textOverflow: 'ellipsis',
@@ -131,8 +132,8 @@ export default function LatestActivity({items}: { items: ActivityItem[] }) {
                                 </Typography>
                                 <Box flex={1}/>
                                 <Typography sx={{
-                                    fontFamily: `'JetBrains Mono', monospace`,
-                                    fontSize: 11.5,
+                                    fontFamily: FONT.term,
+                                    fontSize: 16,
                                     color: 'text.disabled',
                                     flexShrink: 0,
                                 }}>
@@ -142,7 +143,7 @@ export default function LatestActivity({items}: { items: ActivityItem[] }) {
                             <Typography
                                 className="activity-title"
                                 sx={{
-                                    fontSize: 13.5,
+                                    fontSize: 14.5,
                                     color: 'text.primary',
                                     transition: 'color 140ms ease',
                                     overflow: 'hidden',
