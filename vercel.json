@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'skip install: this project only redirects to GitHub Pages'",
+  "buildCommand": "mkdir -p vercel-redirect-only",
+  "outputDirectory": "vercel-redirect-only",
   "redirects": [
     {
       "source": "/:path*",
