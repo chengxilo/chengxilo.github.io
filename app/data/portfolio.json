@@ -290,6 +290,12 @@
       "dateRange": "Feb 2026 — Jul 2026",
       "prs": [
         {
+          "number": 8929,
+          "title": "transport: surface subsequent data when receiving non-gRPC header",
+          "url": "https://github.com/grpc/grpc-go/pull/8929",
+          "state": "merged"
+        },
+        {
           "number": 8909,
           "title": "xds: replace net with netip in `xds/xdsclient` and `xds/server`",
           "url": "https://github.com/grpc/grpc-go/pull/8909",
@@ -305,12 +311,6 @@
           "number": 9217,
           "title": "transport: surface data when received non-grpc header, end stream without trailers",
           "url": "https://github.com/grpc/grpc-go/pull/9217",
-          "state": "merged"
-        },
-        {
-          "number": 8929,
-          "title": "transport: surface subsequent data when receiving non-gRPC header",
-          "url": "https://github.com/grpc/grpc-go/pull/8929",
           "state": "merged"
         }
       ]
@@ -2026,6 +2026,14 @@
         },
         {
           "date": "2026-11-30",
+          "count": 0
+        },
+        {
+          "date": "2026-12-01",
+          "count": 0
+        },
+        {
+          "date": "2026-12-02",
           "count": 0
         }
       ]
