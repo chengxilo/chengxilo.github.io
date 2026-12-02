@@ -45,7 +45,7 @@ export function SocialMedias({direction = 'column'}: { direction?: 'row' | 'colu
                 </IconButton>
             </Tooltip>
             <Tooltip title="Email" placement={placement} disableInteractive arrow>
-                <IconButton component="a" href="mailto:chengxi.luo2004@gmail.com" aria-label="Email" sx={iconButtonSx}>
+                <IconButton component="a" href="mailto:cluo5@buffalo.edu" aria-label="Email" sx={iconButtonSx}>
                     <EmailIcon sx={{fontSize: 24}}/>
                 </IconButton>
             </Tooltip>
