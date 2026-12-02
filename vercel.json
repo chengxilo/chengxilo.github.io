@@ -6,6 +6,11 @@
   "outputDirectory": "vercel-redirect",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://chengxilo.github.io/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://chengxilo.github.io/:path*",
       "permanent": true
