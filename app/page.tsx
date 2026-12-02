@@ -1,5 +1,6 @@
 import {Box, Container, Stack, Typography} from "@mui/material";
 import React from "react";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import ProjectDetail, {PullRequest} from "@/app/component/projectDetail";
 import NavBar from "@/app/component/navBar";
 import SkillChip from "@/app/component/skillChip";
@@ -265,6 +266,25 @@ function ProfilePane() {
                     <Typography sx={{fontFamily: FONT.term, fontSize: 19, color: 'text.secondary', lineHeight: 1.1, mt: 0.5}}>
                         罗成熙 · chengxilo
                     </Typography>
+                    <Box
+                        component="a"
+                        href="mailto:cluo5@buffalo.edu"
+                        sx={{
+                            mt: 0.75,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 0.75,
+                            fontFamily: FONT.mono,
+                            fontSize: 13,
+                            lineHeight: 1.2,
+                            color: 'text.primary',
+                            textDecoration: 'none',
+                            '&:hover': {color: 'primary.main'},
+                        }}
+                    >
+                        <MailOutlineIcon sx={{fontSize: 16, color: 'primary.main'}}/>
+                        cluo5@buffalo.edu
+                    </Box>
                     <Box sx={{display: 'inline-flex', alignItems: 'center', gap: 0.75, mt: 0.75, fontFamily: FONT.term, fontSize: 19, lineHeight: 1, color: 'primary.main'}}>
                         <Box component="span" sx={{
                             width: 7, height: 7, bgcolor: 'primary.main',

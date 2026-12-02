@@ -4,7 +4,6 @@ import GithubLogo from '@/public/icon/github.svg'
 import InstagramLogo from '@/public/icon/instgram.svg'
 import LinkedinLogo from '@/public/icon/linkedin.svg'
 import {Stack, IconButton, Tooltip} from "@mui/material"
-import EmailIcon from '@mui/icons-material/Email';
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import React from "react";
 import {asset} from "@/app/const";
@@ -42,11 +41,6 @@ export function SocialMedias({direction = 'column'}: { direction?: 'row' | 'colu
             <Tooltip title="Instagram" placement={placement} disableInteractive arrow>
                 <IconButton component="a" href="https://www.instagram.com/chengxi_luo/" {...external} aria-label="Instagram" sx={iconButtonSx}>
                     <InstagramLogo width={22} height={22}/>
-                </IconButton>
-            </Tooltip>
-            <Tooltip title="Email" placement={placement} disableInteractive arrow>
-                <IconButton component="a" href="mailto:cluo5@buffalo.edu" aria-label="Email" sx={iconButtonSx}>
-                    <EmailIcon sx={{fontSize: 24}}/>
                 </IconButton>
             </Tooltip>
             <Tooltip title="Resume" placement={placement} disableInteractive arrow>
