@@ -75,7 +75,7 @@ const contributedRepo = [
     {
         owner: "apache",
         repo: "iggy",
-        description: "Apache Iggy: hyper-efficient persistent message streaming platform. Committer — 40+ merged PRs and 30+ reviews across the Go SDK, Rust server, and test infra; built leader redirection, the TCP connection lifecycle, the BDD suite, and the publish workflow.",
+        description: "Apache Iggy: hyper-efficient persistent message streaming platform.",
         url: "https://github.com/apache/iggy",
         tech: [TECH.Go, TECH.Rust, TECH.MessageQueue, TECH.BDD, TECH.GithubWorkflow],
         date: dateFor("apache/iggy"),
@@ -158,7 +158,7 @@ type Experience = {
 const experience: Experience[] = [
     {
         title: 'Undergraduate Research Assistant',
-        org: 'University at Buffalo · DRONES lab',
+        org: 'University at Buffalo · DRONES Lab',
         time: 'Sep 2026 — Present',
         location: 'Buffalo, NY',
         tech: [TECH.ROS, TECH.FastLIO, TECH.Linux],
