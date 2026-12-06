@@ -249,6 +249,12 @@
       "dateRange": "Jul 2025 — May 2026",
       "prs": [
         {
+          "number": 699,
+          "title": "fix: avoid panic when post hook panic",
+          "url": "https://github.com/cucumber/godog/pull/699",
+          "state": "open"
+        },
+        {
           "number": 698,
           "title": "ci: use golangci lint",
           "url": "https://github.com/cucumber/godog/pull/698",
@@ -264,12 +270,6 @@
           "number": 747,
           "title": "feat: support optional arguments for int/uint/float types",
           "url": "https://github.com/cucumber/godog/pull/747",
-          "state": "open"
-        },
-        {
-          "number": 699,
-          "title": "fix: avoid panic when post hook panic",
-          "url": "https://github.com/cucumber/godog/pull/699",
           "state": "open"
         },
         {
@@ -453,36 +453,6 @@
   "contributionCalendar": {
     "totalContributions": 477,
     "weeks": [
-      [
-        {
-          "date": "2025-11-30",
-          "count": 0
-        },
-        {
-          "date": "2025-12-01",
-          "count": 0
-        },
-        {
-          "date": "2025-12-02",
-          "count": 0
-        },
-        {
-          "date": "2025-12-03",
-          "count": 0
-        },
-        {
-          "date": "2025-12-04",
-          "count": 0
-        },
-        {
-          "date": "2025-12-05",
-          "count": 0
-        },
-        {
-          "date": "2025-12-06",
-          "count": 0
-        }
-      ],
       [
         {
           "date": "2025-12-07",
@@ -2040,6 +2010,12 @@
         },
         {
           "date": "2026-12-05",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-12-06",
           "count": 0
         }
       ]
