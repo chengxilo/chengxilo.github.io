@@ -388,6 +388,14 @@
     {
       "type": "review",
       "repo": "apache/iggy",
+      "number": 5528,
+      "title": "test(go): add stream and topic command serialization unit tests",
+      "url": "https://github.com/apache/iggy/pull/5528#pullrequestreview-6486363715",
+      "createdAt": "2026-12-23T20:22:03Z"
+    },
+    {
+      "type": "review",
+      "repo": "apache/iggy",
       "number": 5391,
       "title": "fix(go): delete streams that were created by the benchmark only",
       "url": "https://github.com/apache/iggy/pull/5391#pullrequestreview-6383146435",
@@ -440,18 +448,10 @@
       "title": "fix(go): tear down only the connection a request failed on",
       "url": "https://github.com/apache/iggy/pull/3986#pullrequestreview-5056020626",
       "createdAt": "2026-08-29T00:23:33Z"
-    },
-    {
-      "type": "pr_opened",
-      "repo": "apache/iggy-website",
-      "number": 68,
-      "title": "chore(docs): provide detail for new configuration",
-      "url": "https://github.com/apache/iggy-website/pull/68",
-      "createdAt": "2026-08-28T00:51:36Z"
     }
   ],
   "contributionCalendar": {
-    "totalContributions": 802,
+    "totalContributions": 803,
     "weeks": [
       [
         {
@@ -2028,6 +2028,10 @@
         },
         {
           "date": "2026-12-23",
+          "count": 1
+        },
+        {
+          "date": "2026-12-24",
           "count": 0
         }
       ]
